@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Universe for Haneen ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond, & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-deep: #04020a;
+            --bg-nebula: #0d0620;
+            --accent-pink: #ff6ba9;
+            --accent-purple: #9d50ff;
+            --accent-blue: #4ea8de;
+            --accent-gold: #ffd180;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 45%, #12082b 0%, #070314 55%, #030108 100%);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #ffffff;
+        }
+
+        /* Ambient Shifting Nebula Layers */
+        .nebula-layer {
+            position: fixed;
+            inset: -15%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.72;
+            mix-blend-mode: screen;
+            filter: blur(55px);
+            animation: nebulaDrift 28s ease-in-out infinite alternate;
+        }
+
+        .nebula-1 {
+            background: 
+                radial-gradient(circle at 25% 30%, rgba(157, 80, 255, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 75% 65%, rgba(255, 92, 168, 0.24) 0%, transparent 48%),
+                radial-gradient(circle at 50% 50%, rgba(56, 132, 255, 0.18) 0%, transparent 55%);
+        }
+
+        .nebula-2 {
+            animation-duration: 36s;
+            animation-direction: alternate-reverse;
+            background: 
+                radial-gradient(circle at 70% 25%, rgba(78, 168, 222, 0.22) 0%, transparent 42%),
+                radial-gradient(circle at 30% 75%, rgba(235, 64, 150, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 55% 40%, rgba(124, 58, 237, 0.2) 0%, transparent 45%);
+        }
+
+        @keyframes nebulaDrift {
+            0% {
+                transform: translate3d(-2%, -2%, 0) scale(1);
+            }
+            50% {
+                transform: translate3d(2%, 1.5%, 0) scale(1.06);
+            }
+            100% {
+                transform: translate3d(-1%, 2.5%, 0) scale(1.02);
+            }
+        }
+
+        /* Interactive Cosmic Canvas */
+        #universeCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            display: block;
+            cursor: crosshair;
+        }
+
+        /* Luminous Realistic-Style Crescent/Full Moon */
+        .celestial-moon {
+            position: fixed;
+            top: clamp(22px, 5vh, 52px);
+            right: clamp(22px, 6vw, 68px);
+            width: clamp(68px, 11vw, 118px);
+            height: clamp(68px, 11vw, 118px);
+            border-radius: 50%;
+            z-index: 3;
+            pointer-events: none;
+            background: radial-gradient(circle at 32% 30%, 
+                #fffdf7 0%, 
+                #fef3c7 35%, 
+                #e9d8fd 72%, 
+                #c4b5fd 100%);
+            box-shadow: 
+                0 0 25px rgba(255, 248, 225, 0.85),
+                0 0 65px rgba(216, 180, 254, 0.55),
+                0 0 130px rgba(244, 114, 182, 0.35),
+                inset -14px -12px 26px rgba(91, 33, 182, 0.32);
+            animation: moonGlow 7s ease-in-out infinite alternate;
+        }
+
+        /* Subtle Moon Craters */
+        .celestial-moon::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background-image: 
+                radial-gradient(circle at 28% 36%, rgba(167, 139, 250, 0.16) 0%, transparent 14%),
+                radial-gradient(circle at 62% 28%, rgba(139, 92, 246, 0.13) 0%, transparent 18%),
+                radial-gradient(circle at 48% 66%, rgba(124, 58, 237, 0.14) 0%, transparent 22%),
+                radial-gradient(circle at 24% 62%, rgba(167, 139, 250, 0.12) 0%, transparent 10%),
+                radial-gradient(circle at 70% 58%, rgba(139, 92, 246, 0.11) 0%, transparent 12%);
+            opacity: 0.85;
+        }
+
+        /* Atmospheric Halo Ring */
+        .celestial-moon::after {
+            content: '';
+            position: absolute;
+            inset: -28%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 244, 214, 0.22) 0%, rgba(236, 72, 153, 0.08) 45%, transparent 72%);
+            z-index: -1;
+        }
+
+        @keyframes moonGlow {
+            0% {
+                transform: translateY(0px) scale(1);
+                box-shadow: 
+                    0 0 25px rgba(255, 248, 225, 0.8),
+                    0 0 60px rgba(216, 180, 254, 0.5),
+                    0 0 120px rgba(244, 114, 182, 0.3),
+                    inset -14px -12px 26px rgba(91, 33, 182, 0.32);
+            }
+            100% {
+                transform: translateY(-4px) scale(1.03);
+                box-shadow: 
+                    0 0 34px rgba(255, 251, 235, 0.95),
+                    0 0 80px rgba(216, 180, 254, 0.68),
+                    0 0 155px rgba(244, 114, 182, 0.45),
+                    inset -14px -12px 26px rgba(91, 33, 182, 0.28);
+            }
+        }
+
+        /* Centerpiece HANEEN Typography */
+        .center-hero {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            text-align: center;
+            pointer-events: none;
+            width: 92%;
+            max-width: 820px;
+            transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1), transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .center-hero.galaxy-active {
+            opacity: 0;
+            transform: translate(-50%, -56%) scale(0.92);
+        }
+
+        .haneen-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-weight: 700;
+            font-size: clamp(2.8rem, 9.5vw, 6.4rem);
+            letter-spacing: 0.24em;
+            margin-right: -0.24em; /* Optical centering for letter-spacing */
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 0%, #ffe4f2 32%, #f9a8d4 62%, #d8b4fe 85%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 18px rgba(255, 130, 195, 0.65)) drop-shadow(0 0 42px rgba(168, 85, 247, 0.5));
+            animation: shimmerText 6s linear infinite, gentleFloat 5.5s ease-in-out infinite;
+        }
+
+        .haneen-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1.05rem, 2.6vw, 1.5rem);
+            letter-spacing: 0.08em;
+            color: rgba(252, 231, 243, 0.88);
+            margin-top: 0.65rem;
+            text-shadow: 0 0 16px rgba(244, 114, 182, 0.55);
+            animation: gentleFloat 5.5s ease-in-out infinite reverse;
+        }
+
+        @keyframes shimmerText {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        /* Final Scene Overlay (Giant Glowing Heart + Poetic Message) */
+        .final-scene-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            z-index: 6;
+            text-align: center;
+            pointer-events: none;
+            width: 90%;
+            max-width: 720px;
+            opacity: 0;
+            transition: opacity 2s cubic-bezier(0.16, 1, 0.3, 1), transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .final-scene-overlay.visible {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .giant-heart-container {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .giant-glowing-heart {
+            width: clamp(96px, 18vw, 148px);
+            height: clamp(96px, 18vw, 148px);
+            filter: drop-shadow(0 0 22px rgba(255, 77, 148, 0.9)) 
+                    drop-shadow(0 0 55px rgba(236, 72, 153, 0.75))
+                    drop-shadow(0 0 95px rgba(168, 85, 247, 0.6));
+            animation: heartBeat 2.4s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.13); }
+            28% { transform: scale(1.02); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        .final-quote-card {
+            background: rgba(16, 8, 36, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 182, 219, 0.28);
+            border-radius: 28px;
+            padding: clamp(1.25rem, 4vw, 2.2rem) clamp(1.4rem, 5vw, 2.8rem);
+            box-shadow: 
+                0 12px 45px rgba(0, 0, 0, 0.55),
+                inset 0 0 30px rgba(244, 114, 182, 0.14);
+        }
+
+        .final-sentence {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.45rem, 3.8vw, 2.35rem);
+            font-weight: 600;
+            line-height: 1.42;
+            color: #fff5fa;
+            text-shadow: 0 2px 18px rgba(255, 105, 180, 0.65);
+        }
+
+        .final-sentence .highlight-name {
+            font-family: 'Cinzel Decorative', serif;
+            background: linear-gradient(90deg, #ffd180, #ff85c0, #e0aaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+        }
+
+        /* Magical Action Button */
+        .magic-btn {
+            position: relative;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.38) 0%, rgba(236, 72, 153, 0.45) 50%, rgba(99, 102, 241, 0.38) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 192, 224, 0.48);
+            box-shadow: 
+                0 0 25px rgba(236, 72, 153, 0.4),
+                0 0 55px rgba(147, 51, 234, 0.28),
+                inset 0 0 18px rgba(255, 255, 255, 0.18);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .magic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .magic-btn:hover::before {
+            left: 100%;
+        }
+
+        .magic-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            border-color: rgba(255, 225, 240, 0.85);
+            box-shadow: 
+                0 0 35px rgba(236, 72, 153, 0.68),
+                0 0 75px rgba(168, 85, 247, 0.48),
+                inset 0 0 22px rgba(255, 255, 255, 0.28);
+        }
+
+        .magic-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Romantic Star Message Modal */
+        .message-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            background: rgba(4, 2, 12, 0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.45s ease;
+        }
+
+        .message-modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .message-card {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            background: linear-gradient(155deg, rgba(29, 14, 62, 0.85) 0%, rgba(14, 7, 34, 0.92) 100%);
+            border: 1px solid rgba(249, 168, 212, 0.42);
+            border-radius: 28px;
+            padding: 2rem 1.85rem 1.75rem;
+            text-align: center;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.75),
+                0 0 40px rgba(236, 72, 153, 0.28),
+                inset 0 0 24px rgba(192, 132, 252, 0.15);
+            transform: translateY(18px) scale(0.94);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .message-modal-backdrop.active .message-card {
+            transform: translateY(0) scale(1);
+        }
+
+        /* Star Hover Tooltip */
+        .star-tooltip {
+            position: fixed;
+            z-index: 15;
+            pointer-events: none;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(20, 10, 44, 0.82);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 192, 224, 0.38);
+            color: #fce7f3;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            box-shadow: 0 4px 20px rgba(236, 72, 153, 0.3);
+            opacity: 0;
+            transform: translate(-50%, -145%);
+            transition: opacity 0.25s ease;
+        }
+
+        .star-tooltip.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Shifting Nebula Backgrounds -->
+    <div class="nebula-layer nebula-1"></div>
+    <div class="nebula-layer nebula-2"></div>
+
+    <!-- Luminous Glowing Moon -->
+    <div class="celestial-moon" aria-hidden="true"></div>
+
+    <!-- Main Interactive Universe Canvas -->
+    <canvas id="universeCanvas"></canvas>
+
+    <!-- Top Subtle HUD: Hint & Sound Toggle -->
+    <header class="fixed top-4 left-4 sm:top-6 sm:left-6 z-10 flex items-center gap-2.5">
+        <button id="soundToggleBtn" type="button" aria-label="Toggle Celestial Chimes"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-pink-200/20 backdrop-blur-md text-xs sm:text-sm text-pink-100/90 transition-all shadow-lg">
+            <span id="soundIcon">🔇</span>
+            <span class="hidden sm:inline">Cosmic Chimes</span>
+        </button>
+
+        <div id="discoveryCounter"
+            class="px-3.5 py-2 rounded-full bg-white/5 border border-purple-200/20 backdrop-blur-md text-xs sm:text-sm text-purple-100/85 shadow-lg">
+            ✨ Wishes Found: <span id="wishCount" class="font-semibold text-pink-300">0</span>/<span id="wishTotal">12</span>
+        </div>
+    </header>
+
+    <!-- Centerpiece Typography: HANEEN -->
+    <main id="centerHero" class="center-hero">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-pink-200/75 mb-2 font-light">
+            Written Across The Cosmos
+        </p>
+        <h1 class="haneen-title">HANEEN</h1>
+        <p class="haneen-subtitle">
+            Tap the glowing stars to unveil secrets written for you
+        </p>
+    </main>
+
+    <!-- Final Scene Overlay (Revealed on Heart Galaxy Transformation) -->
+    <section id="finalSceneOverlay" class="final-scene-overlay" aria-live="polite">
+        <div class="giant-heart-container">
+            <svg class="giant-glowing-heart" viewBox="0 0 100 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="heartCoreGrad" cx="50%" cy="42%" r="58%">
+                        <stop offset="0%" stop-color="#fff0f7" />
+                        <stop offset="35%" stop-color="#ff7ab8" />
+                        <stop offset="75%" stop-color="#e11d74" />
+                        <stop offset="100%" stop-color="#7e22ce" />
+                    </radialGradient>
+                </defs>
+                <path d="M50 86.5C50 86.5 7 58.6 7 29.2C7 15.8 17.6 5.5 30.6 5.5C38.6 5.5 45.7 9.5 50 15.7C54.3 9.5 61.4 5.5 69.4 5.5C82.4 5.5 93 15.8 93 29.2C93 58.6 50 86.5 50 86.5Z" 
+                      fill="url(#heartCoreGrad)" stroke="rgba(255, 228, 242, 0.85)" stroke-width="1.5"/>
+            </svg>
+        </div>
+
+        <div class="final-quote-card">
+            <p class="final-sentence">
+                “Somewhere in this universe, there is a world that feels like home... and it's you, <span class="highlight-name">Haneen</span>.”
+            </p>
+        </div>
+    </section>
+
+    <!-- Hover Tooltip for Interactive Wish Stars -->
+    <div id="starTooltip" class="star-tooltip">✨ Tap to read a secret wish</div>
+
+    <!-- Bottom Controls: Magical Galaxy Transformation Button -->
+    <footer class="fixed bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2.5 w-full px-4">
+        <button id="transformGalaxyBtn" type="button"
+            class="magic-btn px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-medium tracking-wider text-white flex items-center gap-2.5 cursor-pointer">
+            <span id="btnSparkleLeft">✨</span>
+            <span id="transformBtnLabel">Unveil Our Heart Galaxy</span>
+            <span id="btnSparkleRight">💖</span>
+        </button>
+        <p id="interactionHint" class="text-[11px] sm:text-xs text-pink-100/60 tracking-wide text-center">
+            Move your finger or cursor through the stars • Click glowing stars for love notes
+        </p>
+    </footer>
+
+    <!-- Romantic Star Message Modal -->
+    <div id="messageModal" class="message-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="message-card">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-pink-500/20 border border-pink-300/40 flex items-center justify-center text-2xl shadow-inner">
+                🌟
+            </div>
+            <h2 id="modalTitle" class="text-xs uppercase tracking-[0.28em] text-pink-300/90 font-medium mb-3">
+                Starlight Whisper #<span id="modalStarNumber">1</span>
+            </h2>
+            <p id="modalMessageText" class="font-['Cormorant_Garamond'] italic text-xl sm:text-2xl leading-relaxed text-white mb-6">
+                "In a universe of billions of stars, my eyes will always search for your light, Haneen."
+            </p>
+            <button id="closeModalBtn" type="button"
+                class="px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-pink-200/35 text-xs sm:text-sm tracking-widest uppercase text-pink-100 transition-all cursor-pointer">
+                Keep in My Heart ✨
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * A UNIVERSE FOR HANEEN — Interactive Celestial Canvas & Physics Engine
+         * ============================================================================
+         */
+        (function () {
+            const canvas = document.getElementById('universeCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // UI Elements
+            const centerHero = document.getElementById('centerHero');
+            const finalSceneOverlay = document.getElementById('finalSceneOverlay');
+            const transformGalaxyBtn = document.getElementById('transformGalaxyBtn');
+            const transformBtnLabel = document.getElementById('transformBtnLabel');
+            const interactionHint = document.getElementById('interactionHint');
+            const starTooltip = document.getElementById('starTooltip');
+            const messageModal = document.getElementById('messageModal');
+            const modalStarNumber = document.getElementById('modalStarNumber');
+            const modalMessageText = document.getElementById('modalMessageText');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const wishCountEl = document.getElementById('wishCount');
+            const wishTotalEl = document.getElementById('wishTotal');
+            const soundToggleBtn = document.getElementById('soundToggleBtn');
+            const soundIcon = document.getElementById('soundIcon');
+
+            // Poetic Romantic Messages Dedicated to Haneen
+            const romanticMessages = [
+                "In a universe of billions of stars, my eyes will always search for your light, Haneen.",
+                "Every constellation in the night sky tells a story, and every single one leads me back to you.",
+                "You are the gravity that keeps my world in orbit and the stardust that makes it shine.",
+                "If I could rearrange the cosmos, I would spell your name across every galaxy so the whole universe knows how deeply you are cherished.",
+                "Even the brightest moon grows envious of the warmth and radiance you bring into my life, Haneen.",
+                "Among infinite worlds and endless time, finding you is my favorite miracle.",
+                "Your smile outshines supernovas, and your kindness feels like the gentlest starlight.",
+                "No matter how far apart two stars may seem, their light always finds a way to meet—just like my heart finds yours.",
+                "You turn ordinary nights into velvet skies filled with wonder, magic, and endless love.",
+                "Every heartbeat echoes a quiet wish: to walk beside you beneath every sky, forever, Haneen.",
+                "Like a timeless melody drifting through space, your presence makes the entire universe feel peaceful.",
+                "You are not just a star in my sky, Haneen—you are the entire heavens I look up to."
+            ];
+
+            wishTotalEl.textContent = romanticMessages.length;
+
+            // State Management
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            let isHeartGalaxyMode = false;
+            let galaxyTransitionProgress = 0; // 0 = Open Universe, 1 = Heart-Shaped Galaxy
+            let galaxyRotationAngle = 0;
+
+            // Pointer / Touch State
+            const pointer = {
+                x: width / 2,
+                y: height / 2,
+                targetX: width / 2,
+                targetY: height / 2,
+                isActive: false,
+                parallaxX: 0,
+                parallaxY: 0
+            };
+
+            // Discovered Wishes Tracker
+            const discoveredWishes = new Set();
+
+            // Entities
+            let backgroundStars = [];
+            let wishStars = [];
+            let constellationNodes = [];
+            let floatingHearts = [];
+            let stardustTrail = [];
+            let shootingStars = [];
+
+            // Web Audio API Synthesized Celestial Chimes (No external URLs)
+            let audioCtx = null;
+            let soundEnabled = false;
+
+            function initAudio() {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) {
+                        audioCtx = new AudioContext();
+                    }
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            function playCelestialChime(baseFreq = 523.25, chord = false) {
+                if (!soundEnabled) return;
+                try {
+                    initAudio();
+                    if (!audioCtx) return;
+
+                    const now = audioCtx.currentTime;
+                    const frequencies = chord ? [baseFreq, baseFreq * 1.25, baseFreq * 1.5, baseFreq * 2] : [baseFreq, baseFreq * 1.5];
+
+                    frequencies.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+
+                        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+
+                        gain.gain.setValueAtTime(0.0001, now + idx * 0.06);
+                        gain.gain.exponentialRampToValueAtTime(0.045 / (idx + 1), now + idx * 0.06 + 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 1.8);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+
+                        osc.start(now + idx * 0.06);
+                        osc.stop(now + idx * 0.06 + 1.9);
+                    });
+                } catch (e) {
+                    // Fail silently if browser blocks audio
+                }
+            }
+
+            soundToggleBtn.addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                if (soundEnabled) {
+                    initAudio();
+                    soundIcon.textContent = '🎵';
+                    playCelestialChime(587.33, true);
+                } else {
+                    soundIcon.textContent = '🔇';
+                }
+            });
+
+            // Color Palettes for Stars
+            const starColors = [
+                { r: 255, g: 255, b: 255 }, // Pure Starlight White
+                { r: 255, g: 228, b: 242 }, // Soft Rose Pink
+                { r: 233, g: 213, b: 255 }, // Lavender Purple
+                { r: 191, g: 219, b: 254 }, // Celestial Ice Blue
+                { r: 254, g: 240, b: 138 }  // Warm Starlight Gold
+            ];
+
+            const galaxyColors = [
+                { r: 255, g: 107, b: 169 }, // Radiant Pink
+                { r: 244, g: 114, b: 182 }, // Rose Stardust
+                { r: 168, g: 85, b: 247 },  // Deep Cosmic Purple
+                { r: 96, g: 165, b: 250 },  // Nebular Blue
+                { r: 253, g: 224, b: 71 },  // Golden Core Spark
+                { r: 255, g: 241, b: 248 }  // White Diamond
+            ];
+
+            /**
+             * Parametric Heart Curve Equation
+             * Returns normalized {x, y} coordinates for t in [0, 2*PI]
+             */
+            function getHeartPoint(t) {
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                return { x: x / 17, y: y / 17 };
+            }
+
+            /**
+             * Resize Canvas & Recompute Responsive Positions
+             */
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                buildHeartConstellation();
+                repositionWishStarsIfNeeded();
+            }
+
+            /**
+             * Initialize Thousands of Twinkling Background Stars + Heart Galaxy Coordinates
+             */
+            function initStars() {
+                backgroundStars = [];
+                // Responsive star count (approx 1,800 - 2,600 stars for rich depth + 60fps performance)
+                const starCount = Math.min(2600, Math.max(1400, Math.floor((width * height) / 480)));
+
+                for (let i = 0; i < starCount; i++) {
+                    const depth = Math.random(); // 0 = far, 1 = close
+                    const baseColor = starColors[Math.floor(Math.random() * starColors.length)];
+                    const galColor = galaxyColors[Math.floor(Math.random() * galaxyColors.length)];
+
+                    // Heart Galaxy Parametric Target Assignment
+                    const t = Math.random() * Math.PI * 2;
+                    // Create spiral arms + filled glowing heart core
+                    const armOffset = (i % 4) * (Math.PI / 2);
+                    const radialSpread = Math.pow(Math.random(), 0.62); // denser near edges & core
+                    const heartNorm = getHeartPoint(t);
+
+                    // Add organic galaxy swirl scatter
+                    const swirlAngle = radialSpread * 1.45 + armOffset * 0.15;
+                    const scatter = (Math.random() - 0.5) * 0.18 * (1 - radialSpread * 0.4);
+
+                    const hx = heartNorm.x * radialSpread + Math.cos(swirlAngle) * scatter;
+                    const hy = heartNorm.y * radialSpread + Math.sin(swirlAngle) * scatter;
+
+                    backgroundStars.push({
+                        // Open Sky Position (normalized 0..1 so resize preserves layout)
+                        nx: Math.random(),
+                        ny: Math.random(),
+                        x: 0,
+                        y: 0,
+                        // Heart Galaxy Normalized Offsets (-1..1)
+                        hx: hx,
+                        hy: hy,
+                        radialSpread: radialSpread,
+                        size: (0.45 + Math.pow(depth, 1.8) * 1.75),
+                        depth: depth,
+                        alpha: 0.25 + Math.random() * 0.75,
+                        twinkleSpeed: 0.012 + Math.random() * 0.035,
+                        twinklePhase: Math.random() * Math.PI * 2,
+                        color: baseColor,
+                        galColor: galColor,
+                        vx: 0,
+                        vy: 0
+                    });
+                }
+            }
+
+            /**
+             * Initialize Interactive Wish Stars (Clicking reveals romantic notes)
+             */
+            function initWishStars() {
+                wishStars = [];
+                const total = romanticMessages.length;
+
+                // Distribute wish stars gracefully around the sky avoiding direct center text & moon
+                const presetZones = [
+                    { nx: 0.14, ny: 0.22 },
+                    { nx: 0.28, ny: 0.16 },
+                    { nx: 0.46, ny: 0.14 },
+                    { nx: 0.68, ny: 0.20 },
+                    { nx: 0.12, ny: 0.46 },
+                    { nx: 0.86, ny: 0.42 },
+                    { nx: 0.16, ny: 0.72 },
+                    { nx: 0.32, ny: 0.78 },
+                    { nx: 0.50, ny: 0.80 },
+                    { nx: 0.69, ny: 0.76 },
+                    { nx: 0.84, ny: 0.68 },
+                    { nx: 0.76, ny: 0.31 }
+                ];
+
+                for (let i = 0; i < total; i++) {
+                    const zone = presetZones[i % presetZones.length];
+                    const t = (i / total) * Math.PI * 2;
+                    const heartNorm = getHeartPoint(t);
+
+                    wishStars.push({
+                        id: i,
+                        nx: zone.nx + (Math.random() - 0.5) * 0.03,
+                        ny: zone.ny + (Math.random() - 0.5) * 0.03,
+                        x: 0,
+                        y: 0,
+                        hx: heartNorm.x * 0.88,
+                        hy: heartNorm.y * 0.88,
+                        radius: 4.5,
+                        pulsePhase: (i * Math.PI) / 3,
+                        message: romanticMessages[i],
+                        discovered: false,
+                        hovered: false
+                    });
+                }
+            }
+
+            function repositionWishStarsIfNeeded() {
+                wishStars.forEach(ws => {
+                    ws.x = ws.nx * width;
+                    ws.y = ws.ny * height;
+                });
+            }
+
+            /**
+             * Build a Dedicated Heart-Shaped Constellation in the Sky
+             */
+            function buildHeartConstellation() {
+                constellationNodes = [];
+                const numPoints = 18;
+
+                // Position the constellation gracefully in the upper-left / mid-left sky on desktop,
+                // or upper-center above HANEEN on smaller portrait screens
+                const isPortrait = width < 768;
+                const centerX = isPortrait ? width * 0.5 : width * 0.23;
+                const centerY = isPortrait ? height * 0.27 : height * 0.34;
+                const scale = Math.min(width, height) * (isPortrait ? 0.115 : 0.135);
+
+                for (let i = 0; i < numPoints; i++) {
+                    const t = (i / numPoints) * Math.PI * 2;
+                    const pt = getHeartPoint(t);
+                    constellationNodes.push({
+                        x: centerX + pt.x * scale,
+                        y: centerY + pt.y * scale,
+                        hx: pt.x * 0.55,
+                        hy: pt.y * 0.55,
+                        size: i % 3 === 0 ? 3.2 : 2.2,
+                        phase: i * 0.45
+                    });
+                }
+            }
+
+            /**
+             * Initialize Floating Translucent Hearts
+             */
+            function initFloatingHearts() {
+                floatingHearts = [];
+                const count = Math.min(26, Math.max(14, Math.floor(width / 55)));
+                for (let i = 0; i < count; i++) {
+                    floatingHearts.push(createFloatingHeart(true));
+                }
+            }
+
+            function createFloatingHeart(randomY = false) {
+                return {
+                    x: Math.random() * width,
+                    y: randomY ? Math.random() * height : height + 30 + Math.random() * 80,
+                    size: 7 + Math.random() * 13,
+                    speedY: 0.22 + Math.random() * 0.45,
+                    swayAmp: 12 + Math.random() * 24,
+                    swaySpeed: 0.008 + Math.random() * 0.015,
+                    phase: Math.random() * Math.PI * 2,
+                    opacity: 0.12 + Math.random() * 0.26,
+                    hue: Math.random() > 0.35 ? 332 : 282 // Soft pink or lavender
+                };
+            }
+
+            /**
+             * Helper to draw a crisp vector heart on Canvas
+             */
+            function drawCanvasHeart(ctx, x, y, size, fillStyle, strokeStyle = null, glowBlur = 0) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.beginPath();
+                const topCurveHeight = size * 0.3;
+                ctx.moveTo(0, topCurveHeight);
+                // Left lobe
+                ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+                ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.45, 0, size);
+                // Right lobe
+                ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.45, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+                ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+                ctx.closePath();
+
+                if (glowBlur > 0) {
+                    ctx.shadowColor = fillStyle;
+                    ctx.shadowBlur = glowBlur;
+                }
+                if (fillStyle) {
+                    ctx.fillStyle = fillStyle;
+                    ctx.fill();
+                }
+                if (strokeStyle) {
+                    ctx.strokeStyle = strokeStyle;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            /**
+             * Spawn Stardust Particles on Mouse Move / Touch Drag
+             */
+            function spawnStardust(x, y, count = 3) {
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 0.2 + Math.random() * 1.1;
+                    const color = galaxyColors[Math.floor(Math.random() * galaxyColors.length)];
+                    stardustTrail.push({
+                        x: x + (Math.random() - 0.5) * 8,
+                        y: y + (Math.random() - 0.5) * 8,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 0.2,
+                        size: 1.2 + Math.random() * 2.4,
+                        life: 1.0,
+                        decay: 0.018 + Math.random() * 0.02,
+                        color: color
+                    });
+                }
+                if (stardustTrail.length > 260) {
+                    stardustTrail.splice(0, stardustTrail.length - 260);
+                }
+            }
+
+            /**
+             * Spawn a Shooting Star Burst (e.g., when clicking a star)
+             */
+            function spawnShootingStar(startX, startY) {
+                const angle = -Math.PI / 6 + (Math.random() - 0.5) * 0.5;
+                const speed = 9 + Math.random() * 6;
+                shootingStars.push({
+                    x: startX,
+                    y: startY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    length: 75 + Math.random() * 55,
+                    life: 1.0
+                });
+            }
+
+            /**
+             * Smooth Cubic Ease-In-Out for Galaxy Transformation
+             */
+            function easeInOutCubic(t) {
+                return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+
+            /**
+             * Main 60fps Animation Loop
+             */
+            let lastTime = 0;
+            function animate(timestamp) {
+                const dt = Math.min((timestamp - lastTime) / 16.67, 2) || 1;
+                lastTime = timestamp;
+
+                ctx.clearRect(0, 0, width, height);
+
+                // Smoothly interpolate pointer & parallax
+                pointer.x += (pointer.targetX - pointer.x) * 0.14;
+                pointer.y += (pointer.targetY - pointer.y) * 0.14;
+
+                const targetParallaxX = ((pointer.x / width) - 0.5) * 32;
+                const targetParallaxY = ((pointer.y / height) - 0.5) * 32;
+                pointer.parallaxX += (targetParallaxX - pointer.parallaxX) * 0.06;
+                pointer.parallaxY += (targetParallaxY - pointer.parallaxY) * 0.06;
+
+                // Update Galaxy Transformation Progress
+                if (isHeartGalaxyMode && galaxyTransitionProgress < 1) {
+                    galaxyTransitionProgress = Math.min(1, galaxyTransitionProgress + 0.0085 * dt);
+                } else if (!isHeartGalaxyMode && galaxyTransitionProgress > 0) {
+                    galaxyTransitionProgress = Math.max(0, galaxyTransitionProgress - 0.011 * dt);
+                }
+
+                const easedGalaxy = easeInOutCubic(galaxyTransitionProgress);
+
+                // Subtle 3D breathing & gentle sway for the Heart Galaxy
+                if (easedGalaxy > 0.01) {
+                    galaxyRotationAngle += 0.004 * dt;
+                }
+
+                const centerX = width * 0.5;
+                const centerY = height * 0.5;
+                const galaxyScale = Math.min(width, height) * (width < 640 ? 0.42 : 0.44);
+                const pulseBeat = 1 + Math.sin(timestamp * 0.0028) * 0.035 * easedGalaxy;
+
+                // 1. Render & Update Background Stars (Thousands of tiny glowing stars)
+                for (let i = 0; i < backgroundStars.length; i++) {
+                    const s = backgroundStars[i];
+                    s.twinklePhase += s.twinkleSpeed * dt;
+                    const twinkle = 0.55 + 0.45 * Math.sin(s.twinklePhase);
+
+                    // Open Sky Position with 3D Parallax
+                    const openX = s.nx * width - pointer.parallaxX * (0.25 + s.depth * 0.85);
+                    const openY = s.ny * height - pointer.parallaxY * (0.25 + s.depth * 0.85);
+
+                    // Heart Galaxy Position with subtle orbital shimmer
+                    const orbitWobble = Math.sin(galaxyRotationAngle + s.radialSpread * 4) * 4 * s.radialSpread;
+                    const galX = centerX + (s.hx * galaxyScale * pulseBeat) + orbitWobble - pointer.parallaxX * 0.35;
+                    const galY = centerY + (s.hy * galaxyScale * pulseBeat) + Math.cos(galaxyRotationAngle + s.radialSpread * 3) * 3 - pointer.parallaxY * 0.35;
+
+                    // Interpolate between Open Sky and Heart Galaxy
+                    let drawX = openX + (galX - openX) * easedGalaxy;
+                    let drawY = openY + (galY - openY) * easedGalaxy;
+
+                    // Interactive Cursor/Touch Repulsion & Glow Boost
+                    const dx = drawX - pointer.x;
+                    const dy = drawY - pointer.y;
+                    const distSq = dx * dx + dy * dy;
+                    const interactRadius = 115;
+                    let proximityBoost = 0;
+
+                    if (distSq < interactRadius * interactRadius && distSq > 0.1) {
+                        const dist = Math.sqrt(distSq);
+                        const force = (1 - dist / interactRadius);
+                        proximityBoost = force;
+                        drawX += (dx / dist) * force * 14;
+                        drawY += (dy / dist) * force * 14;
+                    }
+
+                    s.x = drawX;
+                    s.y = drawY;
+
+                    // Blend color smoothly between starlight and vibrant pink/purple galaxy hues
+                    const r = Math.round(s.color.r + (s.galColor.r - s.color.r) * easedGalaxy);
+                    const g = Math.round(s.color.g + (s.galColor.g - s.color.g) * easedGalaxy);
+                    const b = Math.round(s.color.b + (s.galColor.b - s.color.b) * easedGalaxy);
+
+                    const finalAlpha = Math.min(1, (s.alpha * twinkle) + proximityBoost * 0.65);
+                    const finalSize = s.size * (1 + proximityBoost * 0.75 + easedGalaxy * 0.25);
+
+                    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${finalAlpha.toFixed(3)})`;
+                    ctx.beginPath();
+                    ctx.arc(drawX, drawY, finalSize, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Add soft halo to brighter foreground stars
+                    if (s.depth > 0.86 || proximityBoost > 0.45) {
+                        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(finalAlpha * 0.22).toFixed(3)})`;
+                        ctx.beginPath();
+                        ctx.arc(drawX, drawY, finalSize * 2.8, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                // 2. Render Heart-Shaped Constellation (Fades out smoothly when full galaxy forms)
+                const constellationOpacity = Math.max(0, 1 - easedGalaxy * 1.4);
+                if (constellationOpacity > 0.02 && constellationNodes.length > 0) {
+                    ctx.save();
+                    // Check if pointer is near constellation to make it shimmer brighter
+                    let constellationHoverBoost = 0;
+                    for (let n of constellationNodes) {
+                        const d = Math.hypot(n.x - pointer.x, n.y - pointer.y);
+                        if (d < 90) {
+                            constellationHoverBoost = Math.max(constellationHoverBoost, 1 - d / 90);
+                        }
+                    }
+
+                    const lineAlpha = (0.24 + constellationHoverBoost * 0.35) * constellationOpacity;
+                    ctx.strokeStyle = `rgba(249, 168, 212, ${lineAlpha.toFixed(3)})`;
+                    ctx.lineWidth = 1.15 + constellationHoverBoost * 0.8;
+                    ctx.setLineDash([4, 4]);
+                    ctx.lineDashOffset = -timestamp * 0.015;
+
+                    ctx.beginPath();
+                    constellationNodes.forEach((node, idx) => {
+                        const nx = node.x - pointer.parallaxX * 0.55;
+                        const ny = node.y - pointer.parallaxY * 0.55;
+                        if (idx === 0) ctx.moveTo(nx, ny);
+                        else ctx.lineTo(nx, ny);
+                    });
+                    ctx.closePath();
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // Draw Constellation Vertices (Stars)
+                    constellationNodes.forEach((node) => {
+                        const nx = node.x - pointer.parallaxX * 0.55;
+                        const ny = node.y - pointer.parallaxY * 0.55;
+                        const pulse = 0.75 + 0.25 * Math.sin(timestamp * 0.004 + node.phase);
+
+                        // Outer pink/gold aura
+                        const grad = ctx.createRadialGradient(nx, ny, 0, nx, ny, node.size * 4.5);
+                        grad.addColorStop(0, `rgba(255, 228, 242, ${(0.85 * pulse * constellationOpacity).toFixed(3)})`);
+                        grad.addColorStop(0.5, `rgba(244, 114, 182, ${(0.35 * pulse * constellationOpacity).toFixed(3)})`);
+                        grad.addColorStop(1, 'rgba(244, 114, 182, 0)');
+
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.arc(nx, ny, node.size * 4.5, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Star core
+                        ctx.fillStyle = `rgba(255, 255, 255, ${(0.95 * constellationOpacity).toFixed(3)})`;
+                        ctx.beginPath();
+                        ctx.arc(nx, ny, node.size * 0.85, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                    ctx.restore();
+                }
+
+                // 3. Render Interactive Wish Stars (Glowing Secret Message Stars)
+                let hoveredWishStar = null;
+                for (let i = 0; i < wishStars.length; i++) {
+                    const ws = wishStars[i];
+                    ws.pulsePhase += 0.04 * dt;
+                    const pulse = 0.7 + 0.3 * Math.sin(ws.pulsePhase);
+
+                    const openX = ws.nx * width - pointer.parallaxX * 0.75;
+                    const openY = ws.ny * height - pointer.parallaxY * 0.75;
+                    const galX = centerX + ws.hx * galaxyScale * pulseBeat;
+                    const galY = centerY + ws.hy * galaxyScale * pulseBeat;
+
+                    ws.x = openX + (galX - openX) * easedGalaxy;
+                    ws.y = openY + (galY - openY) * easedGalaxy;
+
+                    const distToPointer = Math.hypot(ws.x - pointer.x, ws.y - pointer.y);
+                    const hitRadius = width < 640 ? 28 : 22;
+                    ws.hovered = distToPointer < hitRadius && !isHeartGalaxyMode;
+
+                    if (ws.hovered) {
+                        hoveredWishStar = ws;
+                    }
+
+                    const baseRadius = ws.hovered ? 7.5 : (4.8 + pulse * 1.4);
+                    const glowRadius = ws.hovered ? 32 : (20 + pulse * 8);
+
+                    // Golden-Pink Celestial Halo
+                    const halo = ctx.createRadialGradient(ws.x, ws.y, 0, ws.x, ws.y, glowRadius);
+                    if (ws.discovered) {
+                        halo.addColorStop(0, 'rgba(255, 240, 247, 0.95)');
+                        halo.addColorStop(0.35, 'rgba(244, 114, 182, 0.55)');
+                        halo.addColorStop(1, 'rgba(244, 114, 182, 0)');
+                    } else {
+                        halo.addColorStop(0, 'rgba(255, 251, 235, 1)');
+                        halo.addColorStop(0.35, 'rgba(253, 224, 71, 0.55)');
+                        halo.addColorStop(0.7, 'rgba(236, 72, 153, 0.22)');
+                        halo.addColorStop(1, 'rgba(236, 72, 153, 0)');
+                    }
+
+                    ctx.fillStyle = halo;
+                    ctx.beginPath();
+                    ctx.arc(ws.x, ws.y, glowRadius, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Four-point Sparkle Cross
+                    ctx.strokeStyle = ws.discovered ? 'rgba(251, 207, 232, 0.85)' : 'rgba(254, 243, 199, 0.9)';
+                    ctx.lineWidth = ws.hovered ? 1.8 : 1.2;
+                    const spikeLen = baseRadius * 2.3;
+                    ctx.beginPath();
+                    ctx.moveTo(ws.x - spikeLen, ws.y);
+                    ctx.lineTo(ws.x + spikeLen, ws.y);
+                    ctx.moveTo(ws.x, ws.y - spikeLen);
+                    ctx.lineTo(ws.x, ws.y + spikeLen);
+                    ctx.stroke();
+
+                    // Bright Core
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(ws.x, ws.y, baseRadius * 0.52, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Update Tooltip & Cursor on Desktop
+                if (hoveredWishStar && !messageModal.classList.contains('active')) {
+                    canvas.style.cursor = 'pointer';
+                    starTooltip.style.left = `${hoveredWishStar.x}px`;
+                    starTooltip.style.top = `${hoveredWishStar.y}px`;
+                    starTooltip.textContent = hoveredWishStar.discovered
+                        ? `💖 Wish #${hoveredWishStar.id + 1} (Tap to re-read)`
+                        : `✨ Tap Wish Star #${hoveredWishStar.id + 1}`;
+                    starTooltip.classList.add('visible');
+                } else {
+                    canvas.style.cursor = 'crosshair';
+                    starTooltip.classList.remove('visible');
+                }
+
+                // 4. Render Floating Animated Hearts Drifting Upward
+                for (let i = 0; i < floatingHearts.length; i++) {
+                    const h = floatingHearts[i];
+                    h.y -= h.speedY * dt;
+                    h.phase += h.swaySpeed * dt;
+                    const swayX = h.x + Math.sin(h.phase) * h.swayAmp;
+
+                    if (h.y < -40) {
+                        floatingHearts[i] = createFloatingHeart(false);
+                        continue;
+                    }
+
+                    const alphaBoost = isHeartGalaxyMode ? 1.45 : 1.0;
+                    const fill = `hsla(${h.hue}, 92%, 74%, ${Math.min(0.65, h.opacity * alphaBoost).toFixed(3)})`;
+                    drawCanvasHeart(ctx, swayX, h.y, h.size, fill, null, 8);
+                }
+
+                // 5. Render Interactive Stardust Trail Particles
+                for (let i = stardustTrail.length - 1; i >= 0; i--) {
+                    const p = stardustTrail[i];
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                    p.life -= p.decay * dt;
+
+                    if (p.life <= 0) {
+                        stardustTrail.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${p.life.toFixed(3)})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // 6. Render Shooting Stars
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const ss = shootingStars[i];
+                    ss.x += ss.vx * dt;
+                    ss.y += ss.vy * dt;
+                    ss.life -= 0.025 * dt;
+
+                    if (ss.life <= 0) {
+                        shootingStars.splice(i, 1);
+                        continue;
+                    }
+
+                    const tailX = ss.x - (ss.vx / 12) * ss.length;
+                    const tailY = ss.y - (ss.vy / 12) * ss.length;
+
+                    const grad = ctx.createLinearGradient(ss.x, ss.y, tailX, tailY);
+                    grad.addColorStop(0, `rgba(255, 255, 255, ${ss.life.toFixed(3)})`);
+                    grad.addColorStop(0.4, `rgba(249, 168, 212, ${(ss.life * 0.6).toFixed(3)})`);
+                    grad.addColorStop(1, 'rgba(168, 85, 247, 0)');
+
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2.4;
+                    ctx.beginPath();
+                    ctx.moveTo(ss.x, ss.y);
+                    ctx.lineTo(tailX, tailY);
+                    ctx.stroke();
+                }
+
+                // Occasional ambient shooting star in open sky
+                if (!isHeartGalaxyMode && Math.random() < 0.0045 * dt) {
+                    spawnShootingStar(Math.random() * width * 0.8, Math.random() * height * 0.35);
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            /**
+             * Open Romantic Message Modal for a Selected Star
+             */
+            function openWishModal(star) {
+                star.discovered = true;
+                discoveredWishes.add(star.id);
+                wishCountEl.textContent = discoveredWishes.size;
+
+                modalStarNumber.textContent = star.id + 1;
+                modalMessageText.textContent = `"${star.message}"`;
+                messageModal.classList.add('active');
+
+                // Celebratory Stardust Burst & Chime
+                spawnStardust(star.x, star.y, 24);
+                spawnShootingStar(star.x, star.y);
+                playCelestialChime(523.25 + (star.id % 6) * 65, true);
+            }
+
+            function closeWishModal() {
+                messageModal.classList.remove('active');
+            }
+
+            closeModalBtn.addEventListener('click', closeWishModal);
+            messageModal.addEventListener('click', (e) => {
+                if (e.target === messageModal) {
+                    closeWishModal();
+                }
+            });
+
+            /**
+             * Handle Canvas Clicks & Touch Taps
+             */
+            function handleCanvasInteraction(clientX, clientY) {
+                if (messageModal.classList.contains('active')) return;
+
+                pointer.targetX = clientX;
+                pointer.targetY = clientY;
+                spawnStardust(clientX, clientY, 12);
+
+                // Check if user clicked/tapped a Wish Star
+                const tapTolerance = width < 640 ? 34 : 26;
+                let closestStar = null;
+                let minDist = Infinity;
+
+                for (const ws of wishStars) {
+                    const d = Math.hypot(ws.x - clientX, ws.y - clientY);
+                    if (d < tapTolerance && d < minDist) {
+                        minDist = d;
+                        closestStar = ws;
+                    }
+                }
+
+                if (closestStar) {
+                    openWishModal(closestStar);
+                    return;
+                }
+
+                // Otherwise, clicking any regular star reveals a sweet poetic whisper
+                for (const s of backgroundStars) {
+                    const d = Math.hypot(s.x - clientX, s.y - clientY);
+                    if (d < 16) {
+                        const randomStar = wishStars[Math.floor(Math.random() * wishStars.length)];
+                        openWishModal(randomStar);
+                        return;
+                    }
+                }
+
+                // Ambient ripple chime on empty sky tap
+                playCelestialChime(659.25, false);
+            }
+
+            // Mouse Events
+            window.addEventListener('mousemove', (e) => {
+                pointer.targetX = e.clientX;
+                pointer.targetY = e.clientY;
+                pointer.isActive = true;
+                spawnStardust(e.clientX, e.clientY, 2);
+            });
+
+            canvas.addEventListener('click', (e) => {
+                handleCanvasInteraction(e.clientX, e.clientY);
+            });
+
+            // Touch Events (Responsive mobile support)
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length > 0) {
+                    const touch = e.touches[0];
+                    pointer.targetX = touch.clientX;
+                    pointer.targetY = touch.clientY;
+                    pointer.x = touch.clientX;
+                    pointer.y = touch.clientY;
+                    pointer.isActive = true;
+                    handleCanvasInteraction(touch.clientX, touch.clientY);
+                }
+            }, { passive: true });
+
+            canvas.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) {
+                    const touch = e.touches[0];
+                    pointer.targetX = touch.clientX;
+                    pointer.targetY = touch.clientY;
+                    spawnStardust(touch.clientX, touch.clientY, 3);
+                }
+            }, { passive: true });
+
+            /**
+             * Magical Button: Transform Entire Sky into Heart-Shaped Galaxy + Final Scene
+             */
+            transformGalaxyBtn.addEventListener('click', () => {
+                isHeartGalaxyMode = !isHeartGalaxyMode;
+
+                if (isHeartGalaxyMode) {
+                    // Activate Heart Galaxy & Final Scene
+                    centerHero.classList.add('galaxy-active');
+                    starTooltip.classList.remove('visible');
+
+                    // Dramatic Stardust Shower & Chime
+                    playCelestialChime(440, true);
+                    for (let i = 0; i < 6; i++) {
+                        setTimeout(() => {
+                            spawnShootingStar(Math.random() * width, Math.random() * height * 0.5);
+                        }, i * 220);
+                    }
+
+                    // Reveal Final Glowing Heart & Quote as stars converge
+                    setTimeout(() => {
+                        if (isHeartGalaxyMode) {
+                            finalSceneOverlay.classList.add('visible');
+                        }
+                    }, 950);
+
+                    transformBtnLabel.textContent = 'Return to Night Sky';
+                    interactionHint.textContent = 'Every star in this galaxy beats for you, Haneen ✨';
+                } else {
+                    // Return to Open Interactive Night Sky
+                    finalSceneOverlay.classList.remove('visible');
+                    setTimeout(() => {
+                        if (!isHeartGalaxyMode) {
+                            centerHero.classList.remove('galaxy-active');
+                        }
+                    }, 400);
+
+                    transformBtnLabel.textContent = 'Unveil Our Heart Galaxy';
+                    interactionHint.textContent = 'Move your finger or cursor through the stars • Click glowing stars for love notes';
+                    playCelestialChime(523.25, false);
+                }
+            });
+
+            // Handle Window Resize cleanly
+            window.addEventListener('resize', resizeCanvas);
+
+            // Boot Universe on Window Load
+            window.onload = function () {
+                resizeCanvas();
+                initStars();
+                initWishStars();
+                repositionWishStarsIfNeeded();
+                initFloatingHearts();
+                requestAnimationFrame(animate);
+            };
+        })();
+    </script>
+</body>
+</html>
